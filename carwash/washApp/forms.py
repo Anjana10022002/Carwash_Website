@@ -8,7 +8,6 @@ class EmployeeRegisterForm(UserCreationForm):
         model = User
         fields = ['username', 'password1', 'password2']
 
-
 class VehicleForm(forms.ModelForm):
     class Meta:
         model = Vehicle
