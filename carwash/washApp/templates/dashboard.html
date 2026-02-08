@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>Dashboard</title>
+</head>
+<body>
+    <div class="container mt-5">
+        <h3>Today's Vehicles</h3>
+        <a href="{% url 'add_vehicle' %}" class="btn btn-primary mb-3">Add Vehicle</a>
+        <a href="{% url 'logout' %}" class="btn btn-danger mb-3">Logout</a>
+
+        <table class="table table-bordered">
+            <tr>
+                <th>Type</th>
+                <th>Price</th>
+                <th>Payment</th>
+                <th>Date</th>
+            </tr>
+            {% for v in vehicles %}
+            <tr>
+                <td>{{ v.vehicle_type }}</td>
+                <td>{{ v.price }}</td>
+                <td>{{ v.payment_success }}</td>
+                <td>{{ v.date }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</body>
+</html>

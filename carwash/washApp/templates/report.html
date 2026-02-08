@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container mt-5">
+        <h3>Report</h3>
+
+        <form method="GET" class="form-inline mb-3">
+            <select name="vehicle_type" class="form-control mr-2">
+                <option value="">All</option>
+                <option value="Car">Car</option>
+                <option value="Bike">Bike</option>
+            </select>
+            <input type="date" name="date" class="form-control mr-2">
+            <button class="btn btn-info">Filter</button>
+        </form>
+
+        <h5>Total Vehicles: {{ total_vehicles }}</h5>
+        <h5>Total Earnings: ₹{{ total_earnings }}</h5>
+
+        <a href="{% url 'admin_logout' %}" class="btn btn-danger mt-2">Logout</a>
+    </div>
+
+</body>
+</html>
